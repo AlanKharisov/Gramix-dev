@@ -6,7 +6,7 @@ import { offlineBuild } from './scripts/offline-build.js'
 export default defineConfig({
   plugins: [react(), offlineBuild()],
   build: {
-    cssMinify: false,
+    cssMinify: true,
   },
   optimizeDeps: {
     include: ['react', 'react-dom', 'react-router-dom', 'firebase/auth'],

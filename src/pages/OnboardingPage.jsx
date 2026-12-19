@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { auth, db } from "./firebase-config";
 import { doc, setDoc } from "../services/firestoreCompat";
 import "./onboarding.css";
+import * as Icon from "../components/Icons";
 
 const ONBOARDING_LS = "cs_onboarding_done";
 
@@ -12,10 +13,7 @@ const Slides = (t) => [
     title: t("onb_camera_title"),
     desc: t("onb_camera_desc"),
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14.5 4h-5L7 6.5H4a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 4 19.5h16a1.5 1.5 0 0 0 1.5-1.5V8A1.5 1.5 0 0 0 20 6.5h-3L14.5 4Z" />
-        <circle cx="12" cy="13" r="3.6" />
-      </svg>
+      <Icon.Camera size={null} />
     ),
   },
   {
@@ -32,9 +30,7 @@ const Slides = (t) => [
     title: t("onb_stats_title"),
     desc: t("onb_stats_desc"),
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M5 20V10M12 20V4M19 20v-7" />
-      </svg>
+      <Icon.Stats size={null} />
     ),
   },
 ];

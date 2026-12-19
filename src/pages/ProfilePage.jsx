@@ -22,6 +22,7 @@ import HealthConnection from '../components/HealthConnection';
 import { useHealthImport } from '../hooks/useHealthImport';
 import { isPersonalBudget } from '../services/personalBudget';
 import { useStepBudget } from '../hooks/useStepBudget';
+import * as Icon from "../components/Icons";
 
 const LANGUAGES = [
   { code: 'uk', label: 'Українська', flag: '🇺🇦' },
@@ -200,7 +201,7 @@ export default function ProfilePage() {
         <header className="main-header">
           <div className="main-header-text"><span className="red-part"><span className="mechanical-g">G</span>ramix</span></div>
           <div className="main-profile-btn">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="var(--brand-mint)"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            <Icon.Profile color="var(--brand-mint)" />
           </div>
         </header>
 
@@ -309,9 +310,7 @@ export default function ProfilePage() {
               >
                 <span className="profile-row-label">{t(lvl.labelKey)}</span>
                 {!automatic && data.activityLevel === lvl.key && (
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
+                  <Icon.Check size={16} strokeWidth={2.2} />
                 )}
               </button>
             ))}
@@ -388,9 +387,7 @@ export default function ProfilePage() {
             >
               <span>{t('manage_account')}</span>
               <span className={`profile-danger-caret ${dangerOpen ? 'is-open' : ''}`}>
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="6 9 12 15 18 9"/>
-                </svg>
+                <Icon.ChevronDown size={10} strokeWidth={2.5} />
               </span>
             </button>
 
@@ -438,18 +435,14 @@ export default function ProfilePage() {
               className={`home-tab${location.pathname === "/main" ? " is-active" : ""}`}
               onClick={() => navigate("/main")}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 11l9-7 9 7v9a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2v-9z" />
-              </svg>
+              <Icon.Home size={18} />
               {location.pathname === "/main" && <span>{t("nav_home")}</span>}
             </button>
             <button
               className={`home-tab${location.pathname === "/stats" ? " is-active" : ""}`}
               onClick={() => navigate("/stats")}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 20V10M12 20V4M19 20v-7" />
-              </svg>
+              <Icon.Stats size={18} />
               {location.pathname === "/stats" && <span>{t("nav_stats")}</span>}
             </button>
           </div>
@@ -508,9 +501,7 @@ export default function ProfilePage() {
                   <span className="lang-picker-flag">{lang.flag}</span>
                   <span className="lang-picker-label">{lang.label}</span>
                   {lang.code === data.language && (
-                    <svg className="lang-picker-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M5 12l5 5 9-12" />
-                    </svg>
+                    <Icon.Check className="lang-picker-check" size={16} strokeWidth={2.2} />
                   )}
                 </button>
               ))}

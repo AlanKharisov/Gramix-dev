@@ -18,6 +18,7 @@ import PrivacyPolicyModal from "../components/PrivacyPolicyModal";
 import { ensureAccount } from "../services/account";
 import { gramixStorage, STORAGE_KEYS } from "../utils/storage";
 import "./auth-form.css";
+import * as Icon from "../components/Icons";
 
 const POLICY_FLAG = STORAGE_KEYS.POLICY_ACCEPTED;
 
@@ -138,9 +139,7 @@ export default function RegisterPage() {
 
       <div className="auth-topbar">
         <button className="auth-back" onClick={() => navigate("/")} aria-label="back">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
+          <Icon.ChevronLeft size={18} />
         </button>
       </div>
 
@@ -185,9 +184,7 @@ export default function RegisterPage() {
           >
             <span className="auth-check-box">
               {ageOk && (
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0E1410" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12l5 5 9-12" />
-                </svg>
+                <Icon.Check size={12} strokeWidth={3} color="#0E1410" />
               )}
             </span>
             <span className="auth-check-label">{t("confirm_age")}</span>
@@ -207,9 +204,7 @@ export default function RegisterPage() {
           >
             <span className="auth-check-box">
               {policyOk && (
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0E1410" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12l5 5 9-12" />
-                </svg>
+                <Icon.Check size={12} strokeWidth={3} color="#0E1410" />
               )}
             </span>
             <span className="auth-check-label">

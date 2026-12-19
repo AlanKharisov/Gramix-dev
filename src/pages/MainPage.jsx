@@ -51,13 +51,13 @@ import "./meal-detail.css";
 import "./onboarding.css";
 import errorPlateImg from "../assets/gramix-preview.webp";
 
+import * as Icon from "../components/Icons";
+
 const PAGE_ORDER = ["/main", "/stats", "/recommendations"];
 
 const Icons = {
   Profile: () => (
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-    </svg>
+    <Icon.Profile />
   ),
   Camera: () => (
     <svg viewBox="0 0 512 512" width="32" height="32" fill="currentColor">
@@ -358,8 +358,6 @@ export default function MainPage() {
     const controller = new AbortController();
     analyzeAbortRef.current = controller;
     setShowManualEntry(false);
-    retryPhotoRef.current = { source: rawBase64, mode: sourceMode };
-    setPhotoFailure(null);
     setAnalyzing(true);
     setShowResult(false);
     try {
@@ -931,10 +929,7 @@ export default function MainPage() {
           onClick={() => setShowAddSheet(true)}
           aria-label={t("snap_food")}
         >
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M14.5 4h-5L7 6.5H4a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 4 19.5h16a1.5 1.5 0 0 0 1.5-1.5V8A1.5 1.5 0 0 0 20 6.5h-3L14.5 4Z" />
-            <circle cx="12" cy="13" r="3.6" />
-          </svg>
+          <Icon.Camera size={26} />
           <span className="home-fab-badge">+</span>
         </button>
 
@@ -944,18 +939,14 @@ export default function MainPage() {
               className={`home-tab${location.pathname === "/main" ? " is-active" : ""}`}
               onClick={() => navWithDir("/main")}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 11l9-7 9 7v9a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2v-9z" />
-              </svg>
+              <Icon.Home size={18} />
               {location.pathname === "/main" && <span>{t("nav_home")}</span>}
             </button>
             <button
               className={`home-tab${location.pathname === "/stats" ? " is-active" : ""}`}
               onClick={() => navWithDir("/stats")}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 20V10M12 20V4M19 20v-7" />
-              </svg>
+              <Icon.Stats size={18} />
               {location.pathname === "/stats" && <span>{t("nav_stats")}</span>}
             </button>
             <RecommendationTab />
@@ -1014,10 +1005,7 @@ export default function MainPage() {
                 }}
               >
                 <span className="add-sheet-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M14.5 4h-5L7 6.5H4a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 4 19.5h16a1.5 1.5 0 0 0 1.5-1.5V8A1.5 1.5 0 0 0 20 6.5h-3L14.5 4Z" />
-                    <circle cx="12" cy="13" r="3.6" />
-                  </svg>
+                  <Icon.Camera size={22} />
                 </span>
                 <div className="add-sheet-text">
                   <div className="add-sheet-row-title">{t("take_photo")}</div>
@@ -1151,9 +1139,7 @@ export default function MainPage() {
                 )}
                 <div className="md-hero-grad" />
                 <button className="md-back-btn" onClick={() => setShowResult(false)} aria-label="back">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="15 18 9 12 15 6" />
-                  </svg>
+                  <Icon.ChevronLeft size={18} />
                 </button>
               </div>
 
@@ -1226,9 +1212,7 @@ export default function MainPage() {
                 <div className="md-ing-header">
                   <div className="md-ing-title">{t("ingredients")}</div>
                   <button className="md-ing-add" onClick={addNewIngredient}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 5v14M5 12h14" />
-                    </svg>
+                    <Icon.Plus size={14} strokeWidth={2.4} />
                     {t("add_ingredient")}
                   </button>
                 </div>

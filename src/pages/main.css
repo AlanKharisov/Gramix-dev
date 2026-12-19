@@ -932,6 +932,43 @@ html, body, #root {
 }
 .me-ing-name { flex: 2; min-width: 0; }
 .me-ing-grams { flex: 1; min-width: 60px; }
+.me-ingredient { display: flex; flex-direction: column; gap: 8px; }
+.me-amount-row { display: flex; align-items: center; gap: 10px; }
+.me-amount-field {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    background: var(--surface-1);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 0 14px;
+    cursor: text;
+    transition: border-color 0.15s;
+}
+.me-amount-field:focus-within { border-color: var(--brand-mint); }
+.me-amount-field input {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-family: inherit;
+    padding: 12px 0;
+}
+.me-amount-field input::placeholder { color: var(--text-mute); }
+.me-amount-unit {
+    flex-shrink: 0;
+    margin-left: 6px;
+    font-size: 0.85rem;
+    color: var(--text-mute);
+    transition: color 0.15s;
+}
+.me-amount-field.is-active .me-amount-unit,
+.me-amount-field:focus-within .me-amount-unit { color: var(--brand-mint); }
+.me-amount-or { flex-shrink: 0; font-size: 0.75rem; color: var(--text-mute); }
 .me-ing-macro {
     flex: 1;
     min-width: 50px;
