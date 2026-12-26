@@ -114,11 +114,9 @@
   position: relative;
   box-shadow: 0 12px 32px -8px var(--brand-mint-glow);
 }
-.welcome-logo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
+.welcome-logo svg {
+  width: 48px;
+  height: 48px;
 }
 .welcome-logo-pulse {
   position: absolute;

@@ -7,12 +7,11 @@ import { useSwipeNavigation } from "../hooks/useSwipeNavigation";
 import { collection, getDocs, doc, getDoc } from "../services/firestoreCompat";
 import "./main.css"; // ВАЖЛИВО: Використовуємо наш єдиний ідеальний CSS
 import errorPlateImg from "../assets/gramix-preview.webp";
-import * as Icon from "../components/Icons";
 
 const PAGE_ORDER = ['/main', '/stats', '/history'];
 
 const Icons = {
-  Profile: () => <Icon.Profile />,
+  Profile: () => <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>,
 };
 
 export default function HistoryPage() {
@@ -246,8 +245,8 @@ export default function HistoryPage() {
         </div>
 
         <nav className="main-bottom-nav">
-          <div className="nav-icon-wrapper" onClick={() => navWithDir("/main")}><Icon.Home size={28} color={getIconColor("/main")} /></div>
-          <div className="nav-icon-wrapper" onClick={() => navWithDir("/stats")}><Icon.Stats size={28} color={getIconColor("/stats")} /></div>
+          <div className="nav-icon-wrapper" onClick={() => navWithDir("/main")}><svg viewBox="0 0 24 24" width="28" height="28" fill={getIconColor("/main")}><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" /></svg></div>
+          <div className="nav-icon-wrapper" onClick={() => navWithDir("/stats")}><svg viewBox="0 0 24 24" width="28" height="28" fill={getIconColor("/stats")}><path d="M5 9.2h3V19H5zM10.6 5h2.8V19h-2.8zm5.6 8H19v6h-2.8z" /></svg></div>
           <div className="nav-icon-wrapper" onClick={() => navWithDir("/history")}><svg viewBox="0 0 24 24" width="28" height="28" fill={getIconColor("/history")}><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" /></svg></div>
         </nav>
 

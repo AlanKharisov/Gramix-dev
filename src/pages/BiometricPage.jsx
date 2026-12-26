@@ -7,7 +7,6 @@ import { appendNormHistory } from "../services/normHistory";
 import { getAccountId } from "../services/account";
 import "./main.css";
 import "./profile.css";
-import * as Icon from "../components/Icons";
 
 const ACTIVITY_LEVELS = [
   { key: "sedentary",   coef: 1.2,   labelKey: "activity_sedentary" },
@@ -188,7 +187,9 @@ export default function BiometricPage() {
               >
                 <span className="profile-row-label">{t(lvl.labelKey)}</span>
                 {data.activityLevel === lvl.key && (
-                  <Icon.Check size={16} strokeWidth={2.2} />
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
                 )}
               </button>
             ))}

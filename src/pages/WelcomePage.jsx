@@ -13,7 +13,6 @@ import { doc, getDoc, setDoc, serverTimestamp } from "../services/firestoreCompa
 import PrivacyPolicyModal from "../components/PrivacyPolicyModal";
 import { ensureAccount } from "../services/account";
 import { gramixStorage, STORAGE_KEYS } from "../utils/storage";
-import logoMark from "../assets/logo-mark.webp";
 import "./welcome.css";
 
 const POLICY_FLAG = STORAGE_KEYS.POLICY_ACCEPTED;
@@ -136,7 +135,12 @@ export default function WelcomePage() {
       <div className="welcome-hero">
         <div className="welcome-logo">
           <div className="welcome-logo-pulse" />
-          <img src={logoMark} alt="" />
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="17" r="11" stroke="#0E1410" strokeWidth="2.2" fill="none" />
+            <circle cx="16" cy="17" r="6.5" stroke="#0E1410" strokeWidth="1.4" fill="none" opacity="0.5" />
+            <path d="M22 8 C 18 6, 14 9, 14 13 C 17 13, 22 11, 22 8 Z" fill="#0E1410" />
+            <path d="M14 13 L 19 9" stroke="#0E1410" strokeWidth="0.8" opacity="0.6" />
+          </svg>
         </div>
 
         <div className="welcome-brand">

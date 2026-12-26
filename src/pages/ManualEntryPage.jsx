@@ -13,19 +13,26 @@ import { apiFetch } from "../services/apiClient";
 import { gramixStorage, STORAGE_KEYS } from "../utils/storage";
 import "./main.css";
 import { loadDraft, saveDraft } from '../services/drafts';
-import * as Icon from "../components/Icons";
 
 export default function ManualEntryPage({ offlineOnly = false }) {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const dishNameRef = useRef(null);
   const [draftUid] = useState(() => auth.currentUser?.uid);
 
   const { canTakePhoto, incrementQuota, userLimit } = useDailyQuota(!offlineOnly);
 
+  useEffect(() => {
+    if (dishNameRef.current) {
+      dishNameRef.current.focus();
+    }
+  }, []);
+
+  const [dishName, setDishName] = useState(() => loadDraft().dishName);
   const [ingredients, setIngredients] = useState(() => loadDraft().ingredients);
   const [draftSaved, setDraftSaved] = useState(true);
   const [online, setOnline] = useState(navigator.onLine);
-  useEffect(() => { setDraftSaved(saveDraft({ ingredients }, draftUid)); }, [ingredients, draftUid]);
+  useEffect(() => { setDraftSaved(saveDraft({ dishName, ingredients }, draftUid)); }, [dishName, ingredients, draftUid]);
   useEffect(() => {
     const update = () => setOnline(navigator.onLine);
     window.addEventListener('online', update); window.addEventListener('offline', update);
@@ -70,7 +77,7 @@ export default function ManualEntryPage({ offlineOnly = false }) {
   }, [offlineOnly]);
 
   const addIngredient = () => {
-    setIngredients(prev => [...prev, { name: "", weight: "", unit: "g" }]);
+    setIngredients(prev => [...prev, { name: "", weight: "" }]);
   };
 
   const removeIngredient = (index) => {
@@ -79,12 +86,6 @@ export default function ManualEntryPage({ offlineOnly = false }) {
 
   const updateIngredient = (index, field, value) => {
     setIngredients(prev => prev.map((ing, i) => i === index ? { ...ing, [field]: value } : ing));
-  };
-
-  // One amount per ingredient: typing in "pcs" clears "g" and vice versa.
-  const setAmount = (index, unit, value) => {
-    setIngredients(prev => prev.map((ing, i) => i === index ? { ...ing, unit, weight: value } : ing));
-    setValidationError("");
   };
 
   const handleIngredientNameFocus = (index) => {
@@ -128,17 +129,20 @@ export default function ManualEntryPage({ offlineOnly = false }) {
       return;
     }
 
+    const trimmedDish = dishName.trim();
     const filledIngredients = ingredients.filter(ing => ing.name.trim() && ing.weight);
-    if (filledIngredients.length === 0) {
+    if (!trimmedDish || filledIngredients.length === 0) {
       setValidationError(t('fill_fields_error'));
       return;
     }
     setValidationError("");
     setAnalyzing(true);
 
-    const textDescription = filledIngredients
-      .map(ing => `${ing.name.trim()} ${parseFloat(ing.weight)}${ing.unit === "pcs" ? " pcs" : "g"}`)
-      .join(', ');
+    const userIngredients = filledIngredients.map(ing => ({
+      name: ing.name.trim(),
+      grams: parseFloat(ing.weight),
+    }));
+    const textDescription = `${trimmedDish}: ${userIngredients.map(i => `${i.name} ${i.grams}g`).join(', ')}`;
     const lang = gramixStorage.get(STORAGE_KEYS.LANG) || "ru";
 
     const controller = new AbortController();
@@ -174,7 +178,7 @@ export default function ManualEntryPage({ offlineOnly = false }) {
         }));
 
         const meal = {
-          name:        data.dish_name || data.name || filledIngredients[0].name.trim(),
+          name:        data.dish_name || data.name || trimmedDish,
           weight:      Number(data.total_weight_g || data.weight || 0),
           calories:    Number(data.calories || 0),
           protein:     Number(data.protein || 0),
@@ -184,7 +188,7 @@ export default function ManualEntryPage({ offlineOnly = false }) {
           image:       null,
           isNew:       true,
           fromDraft:   true,
-          draftSnapshot: { uid: draftUid, value: JSON.stringify({ ingredients }) }
+          draftSnapshot: { uid: draftUid, value: JSON.stringify({ dishName, ingredients }) }
         };
 
         learnIngredients(aiIngredients, lang);
@@ -210,7 +214,9 @@ export default function ManualEntryPage({ offlineOnly = false }) {
     <div className="manual-entry-page">
       <header className="manual-entry-header">
         <button className="me-back-btn" onClick={() => navigate(-1)}>
-          <Icon.Back />
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
         </button>
         <h1 className="me-title">{t('add_manually')}</h1>
         <div style={{ width: 40 }} />
@@ -222,72 +228,65 @@ export default function ManualEntryPage({ offlineOnly = false }) {
           <img src={errorPlateImg} alt="" className="me-photo-img" />
         </div>
 
+        <div className="me-field-block">
+          <label className="me-field-label">{t('dish_name_label')}</label>
+          <input
+            className="me-text-input"
+            type="text"
+            placeholder={t('dish_name_label')}
+            value={dishName}
+            ref={dishNameRef}
+            onChange={e => { setDishName(e.target.value); setValidationError(""); }}
+          />
+        </div>
+
         <div className="me-ingredients-section">
           <label className="me-field-label">{t('ingredients')}</label>
           {ingredients.map((ing, i) => {
             const suggestions = activeSuggestIndex === i ? getSuggestions(i) : [];
             return (
-              <div key={i} className="me-ingredient">
-                <div className="me-ingredient-row">
-                  <div className="ing-search-wrapper me-ing-name">
-                    <input
-                      ref={el => { inputRefs.current[i] = el; }}
-                      className="me-text-input"
-                      type="text"
-                      placeholder={t('ingredient_name_label')}
-                      value={ing.name}
-                      autoFocus={i === 0}
-                      onFocus={() => handleIngredientNameFocus(i)}
-                      onBlur={() => setTimeout(() => {
-                        setActiveSuggestIndex(prev => (prev === i ? null : prev));
-                      }, 150)}
-                      onChange={e => handleIngredientNameChange(i, e.target.value)}
-                    />
-                    {suggestions.length > 0 && (
-                      <div className={`ing-search-suggestions${suggestionsAbove ? " above" : ""}`}>
-                        {suggestions.map((name) => (
-                          <div
-                            key={name}
-                            className="ing-suggestion-item"
-                            onMouseDown={(e) => { e.preventDefault(); pickSuggestion(i, name); }}
-                          >
-                            {name}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  {ingredients.length > 1 && (
-                    <button className="me-remove-btn" onClick={() => removeIngredient(i)}>
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                        <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
-                      </svg>
-                    </button>
+              <div key={i} className="me-ingredient-row">
+                <div className="ing-search-wrapper me-ing-name">
+                  <input
+                    ref={el => { inputRefs.current[i] = el; }}
+                    className="me-text-input"
+                    type="text"
+                    placeholder={t('ingredient_name_label')}
+                    value={ing.name}
+                    onFocus={() => handleIngredientNameFocus(i)}
+                    onBlur={() => setTimeout(() => {
+                      setActiveSuggestIndex(prev => (prev === i ? null : prev));
+                    }, 150)}
+                    onChange={e => handleIngredientNameChange(i, e.target.value)}
+                  />
+                  {suggestions.length > 0 && (
+                    <div className={`ing-search-suggestions${suggestionsAbove ? " above" : ""}`}>
+                      {suggestions.map((name) => (
+                        <div
+                          key={name}
+                          className="ing-suggestion-item"
+                          onMouseDown={(e) => { e.preventDefault(); pickSuggestion(i, name); }}
+                        >
+                          {name}
+                        </div>
+                      ))}
+                    </div>
                   )}
                 </div>
-                <div className="me-amount-row">
-                  <label className={`me-amount-field${(ing.unit || 'g') === 'pcs' && ing.weight !== '' ? ' is-active' : ''}`}>
-                    <input
-                      type="number"
-                      inputMode="decimal"
-                      placeholder="—"
-                      value={(ing.unit || 'g') === 'pcs' ? ing.weight : ''}
-                      onChange={e => setAmount(i, 'pcs', e.target.value)}
-                    />
-                    <span className="me-amount-unit">{t('unit_pcs')}</span>
-                  </label>
-                  <span className="me-amount-or">{t('or')}</span>
-                  <label className={`me-amount-field${(ing.unit || 'g') === 'g' && ing.weight !== '' ? ' is-active' : ''}`}>
-                    <input
-                      type="number"
-                      inputMode="decimal"
-                      placeholder="—"
-                      value={(ing.unit || 'g') === 'g' ? ing.weight : ''}
-                      onChange={e => setAmount(i, 'g', e.target.value)}
-                    />
-                    <span className="me-amount-unit">{t('unit_g')}</span>
-                  </label>
-                </div>
+                <input
+                  className="me-text-input me-ing-grams"
+                  type="number"
+                  placeholder={t('ingredient_grams_label')}
+                  value={ing.weight}
+                  onChange={e => { updateIngredient(i, 'weight', e.target.value); setValidationError(""); }}
+                />
+                {ingredients.length > 1 && (
+                  <button className="me-remove-btn" onClick={() => removeIngredient(i)}>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                      <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                    </svg>
+                  </button>
+                )}
               </div>
             );
           })}
@@ -312,7 +311,7 @@ export default function ManualEntryPage({ offlineOnly = false }) {
       {analyzing && (
         <div className="analyzing-overlay analyzing-overlay--fullscreen">
           <img
-            src="/analyzing.webp"
+            src="/analyzing.png"
             alt=""
             className="analyzing-photo"
           />

@@ -48,13 +48,13 @@ import { periodWindow, diaryAverage, summarizeActivity } from '../services/activ
 import { localDay } from '../services/stepBudget';
 import { gramixStorage, STORAGE_KEYS } from "../utils/storage";
 
-import * as Icon from "../components/Icons";
-
 const PAGE_ORDER = ['/main', '/stats', '/recommendations'];
 
 const Icons = {
   Profile: () => (
-    <Icon.Profile />
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+    </svg>
   ),
 };
 
@@ -623,7 +623,19 @@ export default function StatsPage() {
                   <span style={{ textTransform: 'capitalize' }}>
                     {calendarTitle()}
                   </span>
-                  <Icon.ChevronDown className={`calendar-chev ${calendarExpanded ? 'open' : ''}`} size={12} strokeWidth={2.5} />
+                  <svg
+                    className={`calendar-chev ${calendarExpanded ? 'open' : ''}`}
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
                 </button>
                 <div className="nav-btns">
                   <button onClick={() => stepCalendar(-1)}>{"<"}</button>
@@ -759,7 +771,9 @@ export default function StatsPage() {
                               }}
                             >
                               <span className="cat-kbju-dropdown-label">{METRIC_INFO[m].long}</span>
-                              <Icon.ChevronDown size={8} strokeWidth={3} />
+                              <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                                <polyline points="6 9 12 15 18 9" />
+                              </svg>
                             </button>
                             {dropdownOpen && (
                               <>
@@ -857,14 +871,18 @@ export default function StatsPage() {
               className={`home-tab${location.pathname === "/main" ? " is-active" : ""}`}
               onClick={() => navWithDir("/main")}
             >
-              <Icon.Home size={18} />
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 11l9-7 9 7v9a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2v-9z" />
+              </svg>
               {location.pathname === "/main" && <span>{t("nav_home")}</span>}
             </button>
             <button
               className={`home-tab${location.pathname === "/stats" ? " is-active" : ""}`}
               onClick={() => navWithDir("/stats")}
             >
-              <Icon.Stats size={18} />
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 20V10M12 20V4M19 20v-7" />
+              </svg>
               {location.pathname === "/stats" && <span>{t("nav_stats")}</span>}
             </button>
             <RecommendationTab />
@@ -892,7 +910,9 @@ export default function StatsPage() {
                 )}
                 <div className="md-hero-grad" />
                 <button className="md-back-btn" onClick={() => setShowResult(false)} aria-label="back">
-                  <Icon.ChevronLeft size={18} />
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
                 </button>
               </div>
 

@@ -5,7 +5,6 @@ import { auth, db } from "./firebase-config";
 import { doc, getDoc } from "../services/firestoreCompat";
 import { PLANS, startPurchase, restorePurchases } from "../services/purchases";
 import "./subscription.css";
-import * as Icon from "../components/Icons";
 
 export default function SubscriptionPage() {
   const { t, i18n } = useTranslation();
@@ -83,7 +82,9 @@ export default function SubscriptionPage() {
           onClick={() => navigate(-1)}
           aria-label="back"
         >
-          <Icon.ChevronLeft size={20} />
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
         </button>
         <div className="main-header-text">
           <span className="red-part"><span className="mechanical-g">G</span>ramix</span>

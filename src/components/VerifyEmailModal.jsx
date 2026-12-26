@@ -10,7 +10,6 @@ import {
 } from "../utils/verifyCooldown";
 import { ensureAccount } from "../services/account";
 import "./VerifyEmailModal.css";
-import * as Icon from "./Icons";
 
 export default function VerifyEmailModal({ isOpen, email, uid, initialError, onVerified, onBack }) {
   const { t } = useTranslation();
@@ -87,7 +86,9 @@ export default function VerifyEmailModal({ isOpen, email, uid, initialError, onV
 
       <div className="verify-topbar">
         <button className="verify-back" onClick={onBack} aria-label="back">
-          <Icon.ChevronLeft size={18} />
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
         </button>
       </div>
 

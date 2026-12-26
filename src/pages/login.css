@@ -55,7 +55,7 @@ body, html {
 .logo-image {
   width: 75px; 
   height: 75px;
-  background: url('../assets/logo.webp') no-repeat center/contain;
+  background: url('../assets/logo.png') no-repeat center/contain;
   margin: 0 auto 8px;
 }
 
