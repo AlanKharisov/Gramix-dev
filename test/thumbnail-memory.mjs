@@ -13,11 +13,11 @@ try {
     const {default:React}=await import('/node_modules/.vite/deps/react.js');
     const {default:ReactDOM}=await import('/node_modules/.vite/deps/react-dom_client.js');
     const {default:Thumbnail}=await import('/src/components/MealThumbnail.jsx');
-    ReactDOM.createRoot(document.getElementById('root')).render(React.createElement('div',null,Array.from({length:100},(_,i)=>React.createElement(Thumbnail,{key:i,mealId:String(i),fallback:'/favicon.svg',style:{display:'block',height:160,width:160}}))));
+    ReactDOM.createRoot(document.getElementById('root')).render(React.createElement('div',null,Array.from({length:100},(_,i)=>React.createElement(Thumbnail,{key:i,mealId:String(i),fallback:'/app-icon-64.png',style:{display:'block',height:160,width:160}}))));
   });
   await page.waitForFunction(()=>document.querySelector('img')?.src.startsWith('data:'));
   await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
-  await page.waitForFunction(()=>document.querySelector('img')?.src.endsWith('/favicon.svg')&&[...document.querySelectorAll('img')].at(-1).src.startsWith('data:'));
+  await page.waitForFunction(()=>document.querySelector('img')?.src.endsWith('/app-icon-64.png')&&[...document.querySelectorAll('img')].at(-1).src.startsWith('data:'));
   assert.ok(await page.locator('img[src^="data:"]').count()<12);
   await page.evaluate(()=>window.scrollTo(0,0));
   await page.waitForFunction(()=>document.querySelector('img')?.src.startsWith('data:'));
