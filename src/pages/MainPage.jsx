@@ -46,6 +46,7 @@ import { Capacitor } from '@capacitor/core';
 import { captureNativePhoto, subscribeRestoredPhoto } from '../services/photoCapture';
 import { apiFetch } from "../services/apiClient";
 import { gramixStorage, STORAGE_KEYS } from "../utils/storage";
+import Logo from "../components/Logo";
 import "./main.css";
 import "./meal-detail.css";
 import "./onboarding.css";
@@ -782,7 +783,7 @@ export default function MainPage() {
         {loadFailed && <LoadError inline onRetry={() => { void fetchUserData(); }} />}
         <header className="main-header">
           <div className="main-header-text">
-            <span className="red-part"><span className="mechanical-g">G</span>ramix</span>
+            <Logo height={30} />
           </div>
           <div
             className="main-profile-btn"

@@ -15,6 +15,7 @@ import {
   writeBatch,
 } from "../services/firestoreCompat";
 // ВАЖЛИВО: Використовуємо наш ідеальний єдиний файл стилів!
+import Logo from "../components/Logo";
 import "./main.css";
 import "./meal-detail.css";
 import "./stats.css";
@@ -588,7 +589,7 @@ export default function StatsPage() {
         {/* Використовуємо єдиний клас шапки */}
         <header className="main-header">
           <div className="main-header-text">
-            <span className="red-part"><span className="mechanical-g">G</span>ramix</span>
+            <Logo height={30} />
           </div>
           <div
             className="main-profile-btn"

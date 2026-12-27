@@ -117,6 +117,7 @@ const en = {
   delete_account_desc: 'Permanently delete all data',
   body_height: 'Height',
   // Auth (Welcome / Login / Register)
+  welcome_greeting: 'Hi, glad you’re here!',
   welcome_subtitle: 'Snap your meal — calories and macros in a second.',
   welcome_register: 'Sign up',
   welcome_login_email: 'Sign in with Email',
@@ -334,6 +335,7 @@ const ru = {
   delete_account_desc: 'Безвозвратно удалит все данные',
   body_height: 'Рост',
   // Auth (Welcome / Login / Register)
+  welcome_greeting: 'Привет! Рады тебя видеть',
   welcome_subtitle: 'Сфотографируй блюдо — узнай калории и БЖУ за секунду.',
   welcome_register: 'Регистрация',
   welcome_login_email: 'Войти с Email',
@@ -537,6 +539,7 @@ const uk = {
   delete_account_desc: 'Безповоротно видалить усі дані',
   body_height: 'Зріст',
   // Auth (Welcome / Login / Register)
+  welcome_greeting: 'Привіт! Раді тебе бачити',
   welcome_subtitle: 'Сфотографуй страву — дізнайся калорії та БЖВ за секунду.',
   welcome_register: 'Реєстрація',
   welcome_login_email: 'Увійти з Email',
@@ -738,6 +741,7 @@ const de = {
   delete_account_desc: 'Löscht alle Daten unwiderruflich',
   body_height: 'Größe',
   // Auth (Welcome / Login / Register)
+  welcome_greeting: 'Hallo! Schön, dass du da bist',
   welcome_subtitle: 'Fotografiere dein Gericht — Kalorien und Makros in einer Sekunde.',
   welcome_register: 'Registrieren',
   welcome_login_email: 'Mit E-Mail anmelden',
@@ -939,6 +943,7 @@ const ja = {
   delete_account_desc: 'すべてのデータを完全に削除',
   body_height: '身長',
   // Auth (Welcome / Login / Register)
+  welcome_greeting: 'ようこそ、Gramixへ',
   welcome_subtitle: '料理を撮影して、カロリーと栄養素を一瞬で。',
   welcome_register: '新規登録',
   welcome_login_email: 'メールでログイン',
@@ -1140,6 +1145,7 @@ const zh = {
   delete_account_desc: '永久删除所有数据',
   body_height: '身高',
   // Auth (Welcome / Login / Register)
+  welcome_greeting: '你好，欢迎使用！',
   welcome_subtitle: '拍照即知卡路里与三大营养素。',
   welcome_register: '注册',
   welcome_login_email: '邮箱登录',
@@ -1341,6 +1347,7 @@ const pl = {
   delete_account_desc: 'Trwale usunie wszystkie dane',
   body_height: 'Wzrost',
   // Auth (Welcome / Login / Register)
+  welcome_greeting: 'Cześć! Miło cię widzieć',
   welcome_subtitle: 'Sfotografuj danie — kalorie i makra w sekundę.',
   welcome_register: 'Rejestracja',
   welcome_login_email: 'Zaloguj się przez Email',
@@ -1542,6 +1549,7 @@ const es = {
   delete_account_desc: 'Borrará todos los datos permanentemente',
   body_height: 'Altura',
   // Auth (Welcome / Login / Register)
+  welcome_greeting: '¡Hola! Qué bueno verte',
   welcome_subtitle: 'Fotografía tu plato — calorías y macros en un segundo.',
   welcome_register: 'Registrarse',
   welcome_login_email: 'Iniciar sesión con Email',
@@ -1649,7 +1657,7 @@ i18n.use(initReactI18next).init({
     pl: { translation: pl },
     es: { translation: es },
   },
-  lng: gramixStorage.get(STORAGE_KEYS.LANG) || 'ru',
+  lng: gramixStorage.get(STORAGE_KEYS.LANG) || 'en',
   fallbackLng: 'en',
   interpolation: { escapeValue: false },
 });

@@ -12,6 +12,7 @@ import ConfirmModal from "../components/ConfirmModal";
 import BottomSheetPopup from "../components/BottomSheetPopup";
 import { gramixStorage, STORAGE_KEYS } from "../utils/storage";
 import { apiFetchWithToken } from "../services/apiClient";
+import Logo from "../components/Logo";
 import "./main.css";
 import "./profile.css";
 import ProfileExtras from '../components/ProfileExtras';
@@ -198,7 +199,7 @@ export default function ProfilePage() {
       <div className="profile-phone">
 
         <header className="main-header">
-          <div className="main-header-text"><span className="red-part"><span className="mechanical-g">G</span>ramix</span></div>
+          <div className="main-header-text"><Logo height={30} /></div>
           <div className="main-profile-btn">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="var(--brand-mint)"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
           </div>

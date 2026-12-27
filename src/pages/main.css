@@ -94,21 +94,6 @@ html, body, #root {
     transform: translateX(-50%);
 }
 
-/* «red-part» ← теперь это «Calorie» — нейтральный белый. Имя класса оставлено,
-   чтобы не править JSX. Зелёный акцент идёт на «Snap» (см. ниже). */
-.red-part { color: var(--text-primary) !important; margin-right: 2px; }
-.main-header-text > :not(.red-part) { color: var(--text-primary); }
-
-/* Mechanical word for Gramix — sharp, industrial look (entire word) */
-.red-part,
-.red-part .mechanical-g,
-.main-header-text > :not(.red-part) {
-  font-family: Georgia, serif;
-  font-weight: 700;
-  font-style: normal;
-  -webkit-font-smoothing: antialiased;
-}
-
 .main-profile-btn {
     width: 36px;
     height: 36px;

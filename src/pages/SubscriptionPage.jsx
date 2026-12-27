@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { auth, db } from "./firebase-config";
 import { doc, getDoc } from "../services/firestoreCompat";
 import { PLANS, startPurchase, restorePurchases } from "../services/purchases";
+import Logo from "../components/Logo";
 import "./subscription.css";
 
 export default function SubscriptionPage() {
@@ -87,7 +88,7 @@ export default function SubscriptionPage() {
           </svg>
         </button>
         <div className="main-header-text">
-          <span className="red-part"><span className="mechanical-g">G</span>ramix</span>
+          <Logo height={30} />
         </div>
         <div style={{ width: 40 }} />
       </header>

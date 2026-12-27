@@ -166,24 +166,7 @@
   text-align: center;
 }
 
-.auth-submit {
-  width: 100%;
-  height: 56px;
-  border-radius: 18px;
-  border: none;
-  cursor: pointer;
-  background: var(--brand-mint);
-  color: #0E1410;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.1px;
-  margin-top: 16px;
-  box-shadow: 0 8px 20px -6px var(--brand-mint-glow);
-  font-family: inherit;
-  transition: opacity 0.2s, transform 0.1s;
-}
-.auth-submit:active { transform: scale(0.98); }
-.auth-submit:disabled { opacity: 0.6; cursor: default; }
+.auth-submit.auth-submit { margin-top: 16px; }
 
 /* Biometric */
 .auth-bio {
@@ -258,23 +241,6 @@
   letter-spacing: 0.5px;
   font-weight: 600;
   text-transform: uppercase;
-}
-
-.auth-google {
-  width: 100%;
-  height: 52px;
-  border-radius: 16px;
-  cursor: pointer;
-  background: transparent;
-  color: var(--text-primary);
-  border: 1px solid var(--line-strong);
-  font-size: 17px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font-family: inherit;
 }
 
 .auth-toggle {

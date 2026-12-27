@@ -5,6 +5,7 @@ import { db } from "./firebase-config";
 import { doc, setDoc } from "../services/firestoreCompat";
 import { appendNormHistory } from "../services/normHistory";
 import { getAccountId } from "../services/account";
+import Logo from "../components/Logo";
 import "./main.css";
 import "./profile.css";
 
@@ -85,7 +86,7 @@ export default function BiometricPage() {
       <div className="profile-phone">
 
         <header className="main-header">
-          <div className="main-header-text"><span className="red-part"><span className="mechanical-g">G</span>ramix</span></div>
+          <div className="main-header-text"><Logo height={30} /></div>
         </header>
 
         <div className="profile-scroll">

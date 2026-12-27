@@ -104,45 +104,10 @@
   align-items: flex-start;
   gap: 22px;
 }
-.welcome-logo {
-  width: 84px;
-  height: 84px;
-  border-radius: 26px;
-  background: linear-gradient(135deg, var(--brand-mint) 0%, var(--brand-peach) 100%);
-  display: grid;
-  place-items: center;
-  position: relative;
-  box-shadow: 0 12px 32px -8px var(--brand-mint-glow);
-}
-.welcome-logo svg {
-  width: 48px;
-  height: 48px;
-}
-.welcome-logo-pulse {
-  position: absolute;
-  inset: -4px;
-  border-radius: 30px;
-  border: 2px solid var(--brand-mint);
-  opacity: 0.5;
-  animation: welcome-logopulse 2.4s ease-out infinite;
-}
-@keyframes welcome-logopulse {
-  0% { transform: scale(0.96); opacity: 0.6; }
-  100% { transform: scale(1.16); opacity: 0; }
-}
-
-.welcome-brand {
-  font-size: 46px;
-  font-weight: 700;
-  letter-spacing: -1.2px;
-  line-height: 1.05;
-}
-.welcome-brand-light { color: var(--text-primary); }
-.welcome-brand-mint { color: var(--text-primary); }
-
-.welcome-brand-light,
-.welcome-brand-mint {
-  font-family: Georgia, serif;
+.welcome-greeting {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
   font-weight: 700;
 }
 
@@ -156,7 +121,7 @@
 }
 
 .welcome-spacer {
-  flex: 0.5;
+  flex: 1;
   min-height: 20px;
 }
 
@@ -164,50 +129,11 @@
 .welcome-actions {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   margin-bottom: 18px;
   position: relative;
   z-index: 1;
 }
-.welcome-btn {
-  width: 100%;
-  height: 56px;
-  border-radius: 18px;
-  border: none;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.1px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  transition: transform 0.1s ease, opacity 0.2s ease;
-}
-.welcome-btn:active { transform: scale(0.98); }
-.welcome-btn:disabled { opacity: 0.6; cursor: default; }
-
-.welcome-btn-primary {
-  background: linear-gradient(135deg, var(--brand-mint) 0%, var(--brand-mint-deep) 100%);
-  color: #0E1410;
-  box-shadow: 0 8px 20px -6px var(--brand-mint-glow);
-  border: 1px solid var(--brand-mint);
-}
-.welcome-btn-outline {
-  background: var(--surface-1);
-  color: var(--brand-mint);
-  border: 1px solid var(--brand-mint);
-  font-weight: 600;
-}
-.welcome-btn-google {
-  background: linear-gradient(135deg, var(--brand-peach) 0%, oklch(0.65 0.13 50) 100%);
-  color: #0E1410;
-  box-shadow: 0 4px 12px rgba(246, 153, 102, 0.3);
-  font-weight: 600;
-  border: 1px solid var(--brand-peach);
-}
-
 .welcome-error {
   color: var(--brand-coral-deep);
   font-size: 14px;

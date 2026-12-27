@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { auth, db } from "./firebase-config";
 import { useSwipeNavigation } from "../hooks/useSwipeNavigation";
 import { collection, getDocs, doc, getDoc } from "../services/firestoreCompat";
+import Logo from "../components/Logo";
 import "./main.css"; // ВАЖЛИВО: Використовуємо наш єдиний ідеальний CSS
 import errorPlateImg from "../assets/gramix-preview.webp";
 
@@ -154,7 +155,7 @@ export default function HistoryPage() {
       <div className="history-phone">
         
         <header className="main-header">
-          <div className="main-header-text"><span className="red-part"><span className="mechanical-g">G</span>ramix</span></div>
+          <div className="main-header-text"><Logo height={30} /></div>
           <div className="main-profile-btn" onClick={() => navigate("/profile")}><Icons.Profile /></div>
         </header>
 

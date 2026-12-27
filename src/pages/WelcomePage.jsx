@@ -13,6 +13,8 @@ import { doc, getDoc, setDoc, serverTimestamp } from "../services/firestoreCompa
 import PrivacyPolicyModal from "../components/PrivacyPolicyModal";
 import { ensureAccount } from "../services/account";
 import { gramixStorage, STORAGE_KEYS } from "../utils/storage";
+import Logo from "../components/Logo";
+import FlyingLeaves from "../components/FlyingLeaves";
 import "./welcome.css";
 
 const POLICY_FLAG = STORAGE_KEYS.POLICY_ACCEPTED;
@@ -36,7 +38,7 @@ export default function WelcomePage() {
   const [showLangPicker, setShowLangPicker] = useState(false);
   const [showPolicy, setShowPolicy] = useState(false);
   const [selectedLang, setSelectedLang] = useState(
-    gramixStorage.get(STORAGE_KEYS.LANG) || i18n.language || "ru"
+    gramixStorage.get(STORAGE_KEYS.LANG) || i18n.language || "en"
   );
 
   const requestGoogle = () => {
@@ -104,12 +106,13 @@ export default function WelcomePage() {
     setShowLangPicker(false);
   };
 
-  const langDisplay = LANGUAGES.find((l) => l.code === selectedLang) || LANGUAGES[3];
+  const langDisplay = LANGUAGES.find((l) => l.code === selectedLang) || LANGUAGES[0];
 
   return (
     <div className="welcome-page">
       <div className="welcome-blob welcome-blob-mint" />
       <div className="welcome-blob welcome-blob-peach" />
+      <FlyingLeaves />
 
       <div className="welcome-topbar">
         <button className="welcome-lang-pill" onClick={() => setShowLangPicker((s) => !s)}>
@@ -133,19 +136,8 @@ export default function WelcomePage() {
       </div>
 
       <div className="welcome-hero">
-        <div className="welcome-logo">
-          <div className="welcome-logo-pulse" />
-          <svg viewBox="0 0 32 32" fill="none">
-            <circle cx="16" cy="17" r="11" stroke="#0E1410" strokeWidth="2.2" fill="none" />
-            <circle cx="16" cy="17" r="6.5" stroke="#0E1410" strokeWidth="1.4" fill="none" opacity="0.5" />
-            <path d="M22 8 C 18 6, 14 9, 14 13 C 17 13, 22 11, 22 8 Z" fill="#0E1410" />
-            <path d="M14 13 L 19 9" stroke="#0E1410" strokeWidth="0.8" opacity="0.6" />
-          </svg>
-        </div>
-
-        <div className="welcome-brand">
-          <span className="welcome-brand-light"><span className="mechanical-g">G</span>ramix</span>
-        </div>
+        <Logo height={76} intro />
+        <h1 className="welcome-greeting gx-greeting">{t("welcome_greeting")}</h1>
         <p className="welcome-subtitle">{t("welcome_subtitle")}</p>
       </div>
 
@@ -153,7 +145,7 @@ export default function WelcomePage() {
 
       <div className="welcome-actions">
         <button
-          className="welcome-btn welcome-btn-primary"
+          className="hero-btn hero-main"
           onClick={() => navigate("/register")}
           disabled={busy}
         >
@@ -161,7 +153,7 @@ export default function WelcomePage() {
         </button>
 
         <button
-          className="welcome-btn welcome-btn-outline"
+          className="hero-btn hero-glass"
           onClick={() => navigate("/login")}
           disabled={busy}
         >
@@ -169,7 +161,7 @@ export default function WelcomePage() {
         </button>
 
         <button
-          className="welcome-btn welcome-btn-google"
+          className="hero-btn hero-google"
           onClick={requestGoogle}
           disabled={busy}
         >
