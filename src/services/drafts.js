@@ -3,9 +3,9 @@ const key = (uid) => uid && auth.currentUser?.uid === uid ? 'gramix_manual_draft
 export function loadDraft(uid = auth.currentUser?.uid) {
   try {
     const draft = JSON.parse(key(uid) ? localStorage.getItem(key(uid)) || 'null' : 'null');
-    if (draft && typeof draft.dishName === 'string' && Array.isArray(draft.ingredients) && draft.ingredients.length > 0 && draft.ingredients.every(i => i && typeof i.name === 'string' && ['string', 'number'].includes(typeof i.weight))) return draft;
+    if (draft && Array.isArray(draft.ingredients) && draft.ingredients.length > 0 && draft.ingredients.every(i => i && typeof i.name === 'string' && ['string', 'number'].includes(typeof i.weight))) return draft;
   } catch { /* A damaged draft must not stop opening the form. */ }
-  return { dishName: '', ingredients: [{ name: '', weight: '' }] };
+  return { ingredients: [{ name: '', weight: '', unit: 'g' }] };
 }
 export function saveDraft(draft, uid = auth.currentUser?.uid) {
   if (!key(uid)) return false;
