@@ -6,36 +6,24 @@ import { useBackHandler } from '../hooks/useBackHandler';
 import { auth } from '../pages/firebase-config';
 import { isPersonalBudget } from '../services/personalBudget';
 
-export default function CalorieOverview({ eaten, goal, base, extra, today = true, personalAverage, showStatus = true, children, autoBudget = null }) {
+export default function CalorieOverview({ eaten, goal, base, extra, personalAverage, children, autoBudget = null }) {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
   const remaining = Math.round(goal - eaten);
   const over = !autoBudget && remaining < 0;
   const personal = isPersonalBudget(auth.currentUser);
-  const status = t(remaining < 0 ? 'h_aboveNow' : remaining > 0 ? 'h_leftNow' : 'h_atNow');
   const amount = n => Math.round(n).toLocaleString(i18n.language);
   useBackHandler([{ when: () => open, do: () => setOpen(false) }]);
   return <div className={'gx-calorie-overview' + (over ? ' is-over' : '')}>
     <section className="home-rings-card">
     <RingProgress size={224} stroke={10} value={eaten} max={goal}>
-      <span className="gx-calorie-label">{t('h_eaten')}</span>
       <strong className="gx-calorie-eaten">{amount(eaten)} <small>{t('kcal')}</small></strong>
       <button className="gx-calorie-limit" onClick={() => setOpen(true)} aria-label={t(personal?'h_how':'b_details')}>
         {t('b_of', { n: amount(goal) })} <span aria-hidden="true">ⓘ</span>
       </button>
-    <button type="button" className="gx-expenditure-average" onClick={()=>setOpen(true)}>
-      <span>{t('h_averageShort')}</span>
-      <strong>{personalAverage?.value == null ? '—' : amount(personalAverage.value)} <small>{t('kcal')}</small></strong>
-    </button>
     </RingProgress>
     {children}
     </section>
-    {showStatus && <button className={'gx-budget-status' + (personal ? ' is-personal' : '')} onClick={() => setOpen(true)}>
-      <span><span className="gx-budget-status-label">{status}</span>
-        <strong>{amount(Math.abs(remaining))} <small>{t('kcal')}</small></strong>
-        <span className="gx-budget-status-hint">{t(autoBudget ? 'h_dynamicHint' : today ? 'h_dailyHint' : 'h_periodHint')}</span></span>
-      <span aria-hidden="true">›</span>
-    </button>}
     {open && <AddMealSheet title={t(personal?'h_how':'b_details')} onClose={() => setOpen(false)}>
       <div className="gx-budget-details">
         <dl>

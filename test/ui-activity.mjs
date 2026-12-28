@@ -39,28 +39,32 @@ try {
       {exists:true,data:target.includes('normHistory')?{effectiveFrom:'1970-01-01',...profile.dailyNorm}:profile};
     return route.fulfill({contentType:'application/json',body:JSON.stringify(data)});
   });
+  // What is left of the goal, from the two numbers in the ring.
+  await page.addInitScript(()=>{window.__left=()=>{
+    const [goal,eaten]=['limit','eaten'].map(name=>document.querySelector('.gx-calorie-'+name)?.textContent.replace(/\D/g,''));
+    return goal&&eaten?String(Math.abs(goal-eaten)):'';
+  };});
   await page.goto(base+'/main');
   if (process.env.TEST_AUTO) {
     const morning=process.env.TEST_BIKE?'588':process.env.TEST_HEALTH?'688':process.env.TEST_WEB?'1088':'834';
-    await page.waitForFunction(expected=>document.querySelector('.gx-budget-status strong')?.textContent.replace(/\D/g,'')===expected,morning);
+    await page.waitForFunction(expected=>window.__left()===expected,morning);
     assert.equal((await page.locator('.gx-calorie-eaten').innerText()).replace(/\D/g,''),'1500');
-    assert.equal(await page.locator('.gx-calorie-label').innerText(),'Съедено');
-    assert.match(await page.locator('.gx-budget-status-label').innerText(),/Сверх рассчитанной нормы/);
     await page.clock.fastForward(3600000);
-    await page.waitForFunction(expected=>document.querySelector('.gx-budget-status strong')?.textContent.replace(/\D/g,'')===expected,process.env.TEST_BIKE?'519':process.env.TEST_HEALTH?'619':process.env.TEST_WEB?'1019':'765');
+    await page.waitForFunction(expected=>window.__left()===expected,process.env.TEST_BIKE?'519':process.env.TEST_HEALTH?'619':process.env.TEST_WEB?'1019':'765');
     await page.screenshot({path:'/tmp/gramix-auto.png'});
-    assert.equal(await page.locator('.gx-calorie-balance').count(),0);
+    assert.equal(await page.locator('.gx-budget-status, .gx-expenditure-average, .gx-calorie-label').count(),0);
     if (process.env.TEST_HEALTH) {
-      assert.equal((await page.locator('.gx-expenditure-average strong').innerText()).replace(/\D/g,''),'2100');
+      await page.locator('.main-page:visible .gx-calorie-limit').click();
+      assert.equal((await page.locator('.gx-budget-average strong').innerText()).replace(/\D/g,''),'2100');
+      await page.keyboard.press('Escape');
       meals[0].data.calories=0;
       await page.goto(base+'/main');
-      await page.waitForFunction(()=>document.querySelector('.gx-budget-status strong')?.textContent.replace(/\D/g,'')==='881');
+      await page.waitForFunction(()=>window.__left()==='881');
       assert.equal((await page.locator('.gx-calorie-eaten').innerText()).replace(/\D/g,''),'0');
-      assert.match(await page.locator('.gx-budget-status-label').innerText(),/До рассчитанной нормы/);
       await page.screenshot({path:'/tmp/gramix-1.0.25-empty.png'});
       meals[0].data.calories=1500;
       await page.goto(base+'/main');
-      await page.waitForFunction(()=>document.querySelector('.gx-budget-status strong')?.textContent.replace(/\D/g,'')==='619');
+      await page.waitForFunction(()=>window.__left()==='619');
     }
     await page.locator('.main-page:visible .main-profile-btn').click();
     if(process.env.TEST_HEALTH){
@@ -83,21 +87,20 @@ try {
     await page.locator('.bs-popup-primary').click();
     assert.equal(profile.personalAccrualEnabled,false);
     await page.locator('.profile-page:visible .home-tabbar button').first().click();
-    await page.waitForFunction(expected=>document.querySelector('.main-page .gx-budget-status strong')?.textContent.replace(/\D/g,'')===expected,process.env.TEST_WEB||process.env.TEST_BIKE?'479':'657');
+    await page.waitForFunction(expected=>window.__left()===expected,process.env.TEST_WEB||process.env.TEST_BIKE?'479':'657');
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({passed:true,auto:true,midnightRate:true,hourly:true,optOut:true}));
   } else if (process.env.TEST_PERSONAL_EMAIL) {
-    await page.waitForFunction(()=>document.querySelector('.gx-budget-status strong')?.textContent.replace(/\D/g,'')==='657');
+    await page.waitForFunction(()=>window.__left()==='657');
     assert.equal(await page.locator('.home-rings-card .gx-budget-status').count(),0);
-    if (process.env.TEST_LANG === 'uk') assert.equal(await page.locator('.gx-calorie-label').innerText(),'З’їдено');
     await page.evaluate(()=>{window.__steps=12000;window.dispatchEvent(new Event('focus'));});
-    await page.waitForFunction(()=>document.querySelector('.gx-budget-status strong')?.textContent.replace(/\D/g,'')==='707');
-    assert.equal(await page.locator('.gx-calorie-balance').count(),0);
+    await page.waitForFunction(()=>window.__left()==='707');
+    assert.equal(await page.locator('.gx-budget-status, .gx-expenditure-average, .gx-calorie-label').count(),0);
     await page.screenshot({path:'/tmp/gramix-personal.png'});
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({passed:true,personal:true,remaining:707,average:2000}));
   } else {
-  await page.waitForFunction(()=>document.querySelector('.gx-budget-status strong')?.textContent.includes('657'));
+  await page.waitForFunction(()=>window.__left()==='657');
   assert.equal(Number((await page.locator('.gx-calorie-eaten').innerText()).replace(/\D/g,'')),1500);
   await page.locator('.gx-calorie-limit').click();
   assert.match(await page.locator('.gx-budget-average strong').first().innerText(),/—/);
@@ -106,7 +109,7 @@ try {
   assert.equal(await page.locator('.main-page .gx-eaten-summary').count(), 0);
   await page.screenshot({path:'/tmp/gramix-1.0.18-main.png'});
   await page.evaluate(()=>{window.__steps=12000;window.dispatchEvent(new Event('focus'));});
-  await page.waitForFunction(()=>document.querySelector('.gx-budget-status strong')?.textContent.includes('707'));
+  await page.waitForFunction(()=>window.__left()==='707');
   await page.locator('.main-page:visible .home-tabbar button').nth(1).click();
   await page.locator('.stats-page:visible .gx-calorie-overview').waitFor();
   assert.equal(await page.locator('.stats-page .gx-budget-status').count(),0);
@@ -116,7 +119,7 @@ try {
     const expected=[707,7*1979+355-4000,30*1979+355-4000,365*1979+355-4000][index];
     await page.waitForFunction(expected=>Number(document.querySelector('.stats-page .gx-calorie-limit')?.textContent.replace(/\D/g,''))===expected,expected+(index===0?1500:4000));
     assert.equal(await page.locator('.stats-page .gx-calorie-balance').count(),0);
-    assert.equal(await page.locator('.stats-page .gx-expenditure-average').count(),1);
+    assert.equal(await page.locator('.stats-page .gx-expenditure-average').count(),0);
     const count=7;
     await page.locator('.stats-page:visible .gx-calorie-limit').click();
     assert.match(await page.locator('.gx-budget-average').innerText(),new RegExp(String(count)));
@@ -145,9 +148,9 @@ try {
   meals[0].data.calories=3000;
   await page.goto(base+'/main');
   await page.locator('.gx-calorie-overview.is-over').waitFor();
-  await page.waitForFunction(()=>document.querySelector('.gx-budget-status strong')?.textContent.replace(/\D/g,'')==='843');
+  await page.waitForFunction(()=>window.__left()==='843');
   await page.screenshot({path:'/tmp/gramix-1.0.18-over.png'});
-  await page.locator('.gx-budget-status').click();
+  await page.locator('.main-page:visible .gx-calorie-limit').click();
   await page.locator('.gx-budget-details').waitFor();
   await page.locator('.add-sheet-backdrop').click({position:{x:5,y:5}});
   await page.locator('.add-sheet').waitFor({state:'detached'});

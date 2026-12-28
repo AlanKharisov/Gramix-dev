@@ -664,11 +664,9 @@ export default function StatsPage() {
           )}
 
               <CalorieOverview
-                showStatus={false}
                 personalAverage={averageExpenditure(budgetProfile,health.timezone===Intl.DateTimeFormat().resolvedOptions().timeZone?health.days:[])}
                 averages={[diaryAverage(allMeals, period === 'day' ? periodWindow('week', selectedDay.date, selectedDay.date) : range)]}
-                autoBudget={liveAccrual} goal={liveAccrual ? liveAccrual.accrued : calGoal} eaten={periodStats.calories} base={liveAccrual ? liveAccrual.resting : baseGoal} extra={liveAccrual ? liveAccrual.movement : activitySummary.extra}
-                today={period === 'day' && localDay(selectedDay.date) === localDay()}>
+                autoBudget={liveAccrual} goal={liveAccrual ? liveAccrual.accrued : calGoal} eaten={periodStats.calories} base={liveAccrual ? liveAccrual.resting : baseGoal} extra={liveAccrual ? liveAccrual.movement : activitySummary.extra}>
 
             <div className="home-mini-rings">
               {macros.map((m) => {
