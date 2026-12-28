@@ -1,4 +1,3 @@
-import RecommendationTab from "../components/RecommendationTab";
 import { cacheImage } from '../services/imageCache';
 import React, { useState, useEffect, useEffectEvent } from "react";
 import { useLocation } from "react-router-dom";
@@ -52,7 +51,7 @@ import "./meal-detail.css";
 import "./onboarding.css";
 import errorPlateImg from "../assets/gramix-preview.webp";
 
-const PAGE_ORDER = ["/main", "/stats", "/recommendations"];
+const PAGE_ORDER = ["/main", "/stats"];
 
 const Icons = {
   Profile: () => (
@@ -959,7 +958,6 @@ export default function MainPage() {
               </svg>
               {location.pathname === "/stats" && <span>{t("nav_stats")}</span>}
             </button>
-            <RecommendationTab />
           </div>
         </nav>
 
